@@ -1,0 +1,49 @@
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: proj1-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - proj1-network
+
+  backend:
+    build: ./backend
+    container_name: proj1-backend
+    environment:
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - proj1-network
+
+  database:
+    image: postgres:17-alpine
+    container_name: proj1-database
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - proj1-network
+
+volumes:
+  postgres_data:
+
+networks:
+  proj1-network:
+    driver: bridge
+
