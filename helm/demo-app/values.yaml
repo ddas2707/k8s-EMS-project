@@ -48,3 +48,6 @@ autoscaling:
 
 database:
   existingSecret: postgres-secret
+  name: postgres
+  user: postgres
+  password: "DevopsDB@2026"
