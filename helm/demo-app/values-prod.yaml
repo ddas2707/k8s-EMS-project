@@ -1,0 +1,19 @@
+backend:
+  replicas: 3
+
+frontend:
+  replicas: 3
+
+ingress:
+  host: prod.zidd4.local
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  cpuUtilization: 60
+  memoryUtilization: 75
+
+postgres:
+  storage:
+    size: 10Gi

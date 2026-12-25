@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-app
+description: Helm chart for Zidd4 Employee Management Application
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
