@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Employee Portal</div>
+        <div class="nav-links">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/">Employees</a>
+            <a href="/profile">Profile</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p class="page-subtitle">Welcome to your Employee Management Dashboard.</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <h2 id="totalEmployees">Loading...</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <h2 id="totalDepartments">Loading...</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Application Status</h3>
+                <h2 class="status-active">Active</h2>
+            </div>
+        </div>
+
+        <div class="employee-section">
+            <h2>Recent Employees</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+                <tbody id="recentEmployees"></tbody>
+            </table>
+
+            <p id="dashboardMessage"></p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
+

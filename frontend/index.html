@@ -8,6 +8,17 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Employee Portal</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/" class="active">Employees</a>
+            <a href="/profile">Profile</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
     <div class="container">
         <h1>Employee Management System</h1>
 
@@ -15,9 +26,14 @@
             <h2>Add Employee</h2>
 
             <form id="employeeForm">
-                <input type="text" id="name" placeholder="Employee Name" required>
-                <input type="email" id="email" placeholder="Email Address" required>
-                <input type="text" id="department" placeholder="Department" required>
+                <input type="text" id="name"
+                    placeholder="Employee Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Email Address" required>
+
+                <input type="text" id="department"
+                    placeholder="Department" required>
 
                 <button type="submit">Add Employee</button>
             </form>
@@ -36,6 +52,7 @@
                         <th>Action</th>
                     </tr>
                 </thead>
+
                 <tbody id="employeeList"></tbody>
             </table>
 

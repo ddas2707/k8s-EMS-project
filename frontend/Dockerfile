@@ -1,10 +1,10 @@
 
 FROM nginx:alpine
 
-COPY index.html /usr/share/nginx/html/
-COPY style.css /usr/share/nginx/html/
-COPY script.js /usr/share/nginx/html/
+# Copy all frontend files into Nginx web directory
+COPY . /usr/share/nginx/html/
 
+# Copy Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80

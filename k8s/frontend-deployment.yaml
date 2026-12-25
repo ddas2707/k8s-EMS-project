@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: dhrubdas24/zidd4-frontend:v1
+          image: dhrubdas24/zidd4-frontend:v3
           imagePullPolicy: Always
           ports:
             - containerPort: 80
