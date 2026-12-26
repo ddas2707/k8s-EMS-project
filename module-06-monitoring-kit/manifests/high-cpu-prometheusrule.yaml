@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: demo-high-cpu
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: demo.cpu.rules
+      rules:
+        - alert: DemoHighCPU
+          expr: |
+            100 * sum by (pod) (rate(container_cpu_usage_seconds_total{namespace="demo", container!=""}[2m]))
+                / sum by (pod) (kube_pod_container_resource_limits{namespace="demo", resource="cpu"})
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU on {{ $labels.pod }}"
+            description: "CPU usage is above 80% of the configured limit."

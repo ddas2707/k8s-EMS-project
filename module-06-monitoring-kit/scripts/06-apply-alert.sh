@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+kubectl config use-context kind-zidd4
+kubectl apply -f "$ROOT/manifests/high-cpu-prometheusrule.yaml"
+kubectl -n demo get prometheusrule

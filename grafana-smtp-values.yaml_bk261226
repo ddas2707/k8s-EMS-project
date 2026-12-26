@@ -1,0 +1,20 @@
+grafana:
+  grafana.ini:
+    smtp:
+      enabled: true
+      host: smtp.gmail.com:587
+      from_address: dhrub27das@gmail.com
+      from_name: Grafana Alerts
+      startTLS_policy: MandatoryStartTLS
+
+  env:
+    GF_SMTP_USER:
+      valueFrom:
+        secretKeyRef:
+          name: grafana-smtp
+          key: user
+    GF_SMTP_PASSWORD:
+      valueFrom:
+        secretKeyRef:
+          name: grafana-smtp
+          key: password
